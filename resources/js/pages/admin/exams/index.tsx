@@ -34,6 +34,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import admin from '@/routes/admin';
 
 type Exam = {
     id: number;
@@ -300,7 +301,7 @@ export default function AdminExamsIndex({ exams, teachers, subjects, classes, fi
                                                         </DropdownMenuTrigger>
                                                         <DropdownMenuContent align="end">
                                                             <DropdownMenuItem asChild>
-                                                                <Link href={`/admin/exams/${exam.id}`}>
+                                                                <Link href={admin.exams.show.url({ exam: exam.id })}>
                                                                     Detail
                                                                 </Link>
                                                             </DropdownMenuItem>
@@ -411,7 +412,7 @@ export default function AdminExamsIndex({ exams, teachers, subjects, classes, fi
 
 AdminExamsIndex.layout = {
     breadcrumbs: [
-        { title: 'Dashboard Admin', href: '/admin/dashboard' },
-        { title: 'Kelola Ujian', href: '/admin/exams' },
+        { title: 'Dashboard Admin', href: admin.dashboard.url() },
+        { title: 'Kelola Ujian', href: admin.exams.index.url() },
     ],
 };

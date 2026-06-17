@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpenCheck,
     CalendarDays,
+    ClipboardList,
     Layers,
     LayoutGrid,
     PenLine,
@@ -103,7 +104,11 @@ export function AppSidebar() {
                         href: teacher.subjects.index.url(),
                         icon: BookOpenCheck,
                     },
-                    // { title: 'Ujian', href: teacher.exams.index.url(), icon: ClipboardList },
+                    {
+                        title: 'Ujian',
+                        href: teacher.exams.index.url(),
+                        icon: ClipboardList,
+                    },
                 ],
             },
         );
@@ -137,6 +142,11 @@ export function AppSidebar() {
                         title: 'Kelola Jadwal',
                         href: admin.schedules.index.url(),
                         icon: CalendarDays,
+                    },
+                    {
+                        title: 'Kelola Ujian',
+                        href: admin.exams.index.url(),
+                        icon: ClipboardList,
                     },
                 ],
             },

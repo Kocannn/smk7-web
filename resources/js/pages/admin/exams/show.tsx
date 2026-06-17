@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     BookOpen,
     Clock,
@@ -44,6 +44,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import admin from '@/routes/admin';
 type Exam = {
     id: number;
     title: string;
@@ -107,7 +108,7 @@ export default function AdminExamShow({
 
     function handleStatusChange() {
         router.patch(
-            `/admin/exams/${exam.id}/status`,
+            admin.exams.updateStatus.url({ exam: exam.id }),
             { status: newStatus },
             {
                 onSuccess: () => setShowStatusDialog(false),
@@ -116,7 +117,7 @@ export default function AdminExamShow({
     }
 
     function handleDelete() {
-        router.delete(`/admin/exams/${exam.id}`);
+        router.delete(admin.exams.destroy.url({ exam: exam.id }));
     }
 
     const distributionColors = [
@@ -162,6 +163,12 @@ export default function AdminExamShow({
                     </div>
 
                     <div className="flex gap-2">
+                        <Button variant="outline" asChild>
+                            <Link href={`/admin/exams/${exam.id}/questions/import`}>
+                                <FileText className="mr-2 h-4 w-4" />
+                                Import Soal
+                            </Link>
+                        </Button>
                         <Button
                             variant="outline"
                             onClick={() => setShowStatusDialog(true)}
@@ -233,22 +240,22 @@ export default function AdminExamShow({
                     <StatCard
                         icon={BookOpen}
                         label="Rata-rata"
-                        value={attempts_stats.avg_score}
+                        value={attempts_stats.avg_score ?? '-'}
                     />
                     <StatCard
                         icon={BookOpen}
                         label="Tertinggi"
-                        value={attempts_stats.max_score}
+                        value={attempts_stats.max_score ?? '-'}
                     />
                     <StatCard
                         icon={BookOpen}
                         label="Terendah"
-                        value={attempts_stats.min_score}
+                        value={attempts_stats.min_score ?? '-'}
                     />
                     <StatCard
                         icon={BookOpen}
                         label="Median"
-                        value={attempts_stats.median_score}
+                        value={attempts_stats.median_score ?? '-'}
                     />
                 </div>
 
@@ -387,8 +394,8 @@ export default function AdminExamShow({
 
 AdminExamShow.layout = {
     breadcrumbs: [
-        { title: 'Dashboard Admin', href: '/admin/dashboard' },
-        { title: 'Ujian', href: '/admin/exams' },
+        { title: 'Dashboard Admin', href: admin.dashboard.url() },
+        { title: 'Ujian', href: admin.exams.index.url() },
         { title: 'Detail Ujian', href: '' },
     ],
 };
