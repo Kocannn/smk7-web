@@ -11,6 +11,7 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { dashboard } from '@/routes';
+import { Upload } from 'lucide-react';
 
 type Exam = {
     id: number;
@@ -53,15 +54,25 @@ export default function Index({ exam, questions }: Props) {
                             menghapus soal untuk ujian ini.
                         </p>
                     </div>
-                    <Button asChild>
-                        <Link
-                            href={QuestionController.create.url({
-                                exam: exam.id,
-                            })}
-                        >
-                            Tambah Soal
-                        </Link>
-                    </Button>
+                    <div className="flex gap-2">
+                        <Button variant="outline" asChild>
+                            <Link
+                                href={`/teacher/exams/${exam.id}/questions/import`}
+                            >
+                                <Upload className="mr-2 h-4 w-4" />
+                                Import Soal
+                            </Link>
+                        </Button>
+                        <Button asChild>
+                            <Link
+                                href={QuestionController.create.url({
+                                    exam: exam.id,
+                                })}
+                            >
+                                Tambah Soal
+                            </Link>
+                        </Button>
+                    </div>
                 </div>
 
                 <Card>

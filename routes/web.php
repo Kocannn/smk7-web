@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\DepartmentController as AdminDepartmentController;
 use App\Http\Controllers\Admin\ExamController as AdminExamController;
+use App\Http\Controllers\Admin\QuestionImportController as AdminQuestionImportController;
 use App\Http\Controllers\Admin\SchoolClassController as AdminSchoolClassController;
 use App\Http\Controllers\Admin\SubjectController as AdminSubjectController;
 use App\Http\Controllers\Admin\SubjectScheduleController as AdminSubjectScheduleController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Teacher\AttendanceViewController;
 use App\Http\Controllers\Teacher\ExamController;
 use App\Http\Controllers\Teacher\ExcuseController as TeacherExcuseController;
 use App\Http\Controllers\Teacher\QuestionController;
+use App\Http\Controllers\Teacher\QuestionImportController;
 use App\Http\Controllers\Teacher\SchoolClassController;
 use App\Http\Controllers\Teacher\StudentController;
 use App\Http\Controllers\Teacher\SubjectController;
@@ -88,6 +90,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('exams/{exam}', [AdminExamController::class, 'show'])->name('exams.show');
         Route::patch('exams/{exam}/status', [AdminExamController::class, 'updateStatus'])->name('exams.update-status');
         Route::delete('exams/{exam}', [AdminExamController::class, 'destroy'])->name('exams.destroy');
+
+        // Import questions
+        Route::get('exams/{exam}/questions/import', [AdminQuestionImportController::class, 'show'])->name('exams.questions.import');
+        Route::post('exams/{exam}/questions/import', [AdminQuestionImportController::class, 'store'])->name('exams.questions.import.store');
     });
 
     Route::middleware('role:teacher')->prefix('teacher')->name('teacher.')->group(function () {
@@ -128,6 +134,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('exams/{exam}/questions/{question}/edit', [QuestionController::class, 'edit'])->name('exams.questions.edit');
         Route::put('exams/{exam}/questions/{question}', [QuestionController::class, 'update'])->name('exams.questions.update');
         Route::delete('exams/{exam}/questions/{question}', [QuestionController::class, 'destroy'])->name('exams.questions.destroy');
+
+        // Import questions
+        Route::get('exams/{exam}/questions/import', [QuestionImportController::class, 'show'])->name('exams.questions.import');
+        Route::post('exams/{exam}/questions/import', [QuestionImportController::class, 'store'])->name('exams.questions.import.store');
 
         // Excuse management - teacher reviews
         Route::get('excuses', [TeacherExcuseController::class, 'index'])->name('excuses.index');
